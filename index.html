@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine 💖</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #A78BFA, #C4B5FD, #DDD6FE, #EDE9FE);
+      background-size: 400% 400%;
+      animation: bgShift 12s infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .hearts span {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.6);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.3);
+        opacity: 1;
+      }
+    }
+
+    .container {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 3.5rem);
+      color: #fff;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow:
+        0 0 10px #C4B5FD,
+        0 0 20px #A78BFA,
+        0 0 40px #8B5CF6;
+      animation: pulse 2s infinite;
+      margin-bottom: 30px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: linear-gradient(45deg, #8B5CF6, #A78BFA);
+      color: white;
+      box-shadow: 0 0 15px #A78BFA;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #C4B5FD;
+    }
+
+    #no {
+      background: white;
+      color: #8B5CF6;
+      position: absolute;
+      right: -120px;
+    }
+
+    .celebrate {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.2);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .celebrate h2 {
+      color: white;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      text-shadow: 0 0 20px #A78BFA;
+      animation: bounce 1s infinite alternate;
+      margin-bottom: 20px;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+
+    .gifs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gifs img,
+    .gifs iframe {
+      width: 120px;
+      height: 120px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #A78BFA;
+      object-fit: cover;
+    }
+    
+    .gifs iframe {
+      border: none;
+      pointer-events: none;
+    }
+
+    .signature {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      color: white;
+      text-align: right;
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      font-family: 'Poppins', sans-serif;
+      text-shadow: 0 0 10px #A78BFA;
+      line-height: 1.6;
+    }
+
+    .signature .name {
+      font-weight: 600;
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: hsl(var(--h), 100%, 60%);
+      animation: confettiFall linear infinite;
+      border-radius: 2px;
+    }
+
+    @keyframes confettiFall {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Hearts -->
+  <div class="hearts"></div>
+
+  <div class="container" id="question">
+    <h1>GAYATRI,<br>WILL YOU BE MY VALENTINE?</h1>
+    <div class="buttons">
+      <button id="yes">YES 💖</button>
+      <button id="no">NO 😢</button>
+    </div>
+  </div>
+
+  <!-- Celebration Screen -->
+  <div class="celebrate" id="celebrate">
+    <h2>I KNEW YOU LOVE ME 💘</h2>
+
+    <div class="gifs">
+      <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeG5mYmd2amVyaWdqYTE4MXg3cnVsYzN3bTdudnZ0b2p6bXNudzExbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZBoHqyxmhv85ff3qOI/giphy.gif">
+      <iframe src="https://tenor.com/embed/7175670245959793228" frameborder="0" allowfullscreen></iframe>
+      <iframe src="https://tenor.com/embed/12872180093294901820" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <div class="signature">
+      Yours & only yours,<br>
+      <span class="name">Arunav</span>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const heartIcons = ["❤️","💖","💘","💝","💕","💞","💓"];
+      const heartsContainer = document.querySelector('.hearts');
+
+      function createHeart() {
+        if (!heartsContainer) return;
+        const span = document.createElement('span');
+        span.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.animationDuration = (5 + Math.random() * 5) + "s";
+        span.style.fontSize = (16 + Math.random() * 20) + "px";
+        heartsContainer.appendChild(span);
+
+        setTimeout(() => {
+          if (span.parentNode) {
+            span.remove();
+          }
+        }, 10000);
+      }
+
+      setInterval(createHeart, 200);
+
+      const noBtn = document.getElementById("no");
+      if (noBtn) {
+        noBtn.addEventListener("mouseover", moveNo);
+        noBtn.addEventListener("touchstart", moveNo);
+      }
+
+      function moveNo() {
+        if (!noBtn) return;
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 200 - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      const yesBtn = document.getElementById("yes");
+      const question = document.getElementById("question");
+      const celebrate = document.getElementById("celebrate");
+
+      if (yesBtn) {
+        yesBtn.addEventListener("click", () => {
+          if (question) question.style.display = "none";
+          if (celebrate) celebrate.style.display = "flex";
+          startConfetti();
+        });
+      }
+
+      function startConfetti() {
+        for (let i = 0; i < 150; i++) {
+          const conf = document.createElement("span");
+          conf.style.left = Math.random() * 100 + "vw";
+          conf.style.animationDuration = (3 + Math.random() * 4) + "s";
+          conf.style.setProperty("--h", Math.random() * 360);
+          conf.classList.add("confetti");
+          document.body.appendChild(conf);
+
+          setTimeout(() => {
+            if (conf.parentNode) {
+              conf.remove();
+            }
+          }, 8000);
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
